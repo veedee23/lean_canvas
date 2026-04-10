@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Idea Won't Pitch Itself — The Grit City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset ────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #272727;
+      --bg-card:    #303030;
+      --bg-raised:  #363636;
+      --cyan:       #05D8E1;
+      --cyan-dark:  #04bec6;
+      --indigo:     #313B86;
+      --orange:     #FF6434;
+      --green:      #00F770;
+      --white:      #FFFCFC;
+      --muted:      rgba(255,255,255,0.58);
+      --border:     rgba(255,255,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    p { color: var(--muted); line-height: 1.8; }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .mono {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ─── Section label (poster style) ────────────────────── */
+    .section-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Cyan section heading (matches "Schedule", "Instructors" on poster) */
+    .cyan-heading {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 1.9rem);
+      font-weight: 800;
+      color: var(--cyan);
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+
+    /* ─── Pill CTA Button ──────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 14px 36px;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.12s ease;
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+
+    .btn-cyan {
+      background: var(--cyan);
+      color: var(--bg);
+    }
+    .btn-cyan:hover { background: var(--cyan-dark); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cyan);
+      border: 2px solid var(--cyan);
+    }
+    .btn-outline:hover { background: rgba(5,216,225,0.08); }
+
+    /* ─── Topbar ───────────────────────────────────────────── */
+    .topbar {
+      background: #1e1e1e;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar-logo { height: 52px; width: auto; display: block; }
+    .topbar .btn { font-size: 0.83rem; padding: 10px 26px; }
+
+    /* ─── Hero ─────────────────────────────────────────────── */
+    .hero {
+      padding: 88px 0 80px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero .kicker {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5rem);
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+      max-width: 780px;
+      margin-bottom: 32px;
+    }
+
+    .hero .subheadline {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 40px;
+    }
+
+    .hero .course-badge {
+      display: inline-block;
+      border: 1px solid var(--border);
+      color: rgba(255,255,255,0.35);
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-top: 28px;
+    }
+
+    /* ─── Overview ─────────────────────────────────────────── */
+    .overview {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .overview p { max-width: 760px; margin-bottom: 16px; }
+    .overview p:last-child { margin-bottom: 0; }
+
+    /* ─── Callout strip ────────────────────────────────────── */
+    .callout-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: #1e1e1e;
+      padding: 52px 0;
+    }
+
+    .callout-strip blockquote {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.2rem, 2.6vw, 1.65rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.4;
+      max-width: 720px;
+      letter-spacing: -0.02em;
+    }
+
+    .callout-strip blockquote em {
+      font-style: normal;
+      color: var(--cyan);
+    }
+
+    /* ─── Sessions ─────────────────────────────────────────── */
+    .sessions {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .session-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .session-grid { grid-template-columns: 1fr; }
+    }
+
+    .session-card {
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 32px 28px;
+      border-top: 3px solid transparent;
+    }
+
+    .session-card.s1 { border-top-color: var(--orange); }
+    .session-card.s2 { border-top-color: var(--cyan); }
+
+    .session-pill {
+      display: inline-block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 3px;
+      margin-bottom: 14px;
+    }
+
+    .s1 .session-pill { background: rgba(255,100,52,0.12); color: var(--orange); }
+    .s2 .session-pill { background: rgba(5,216,225,0.1); color: var(--cyan); }
+
+    .session-card h3 {
+      font-size: 1.1rem;
+      color: var(--white);
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+
+    .session-date-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .date-badge {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 5px 12px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .s1 .date-badge { background: var(--orange); color: var(--bg); }
+    .s2 .date-badge { background: var(--cyan); color: var(--bg); }
+
+    .date-meta { font-size: 0.84rem; color: var(--muted); }
+
+    .prereq-tag {
+      display: inline-block;
+      background: rgba(49,59,134,0.25);
+      color: #8892e8;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(49,59,134,0.4);
+    }
+
+    .takeaway-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 8px;
+    }
+
+    .session-card p.takeaway {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    /* ─── Why section ──────────────────────────────────────── */
+    .why {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .why p { max-width: 760px; }
+    .why p + p { margin-top: 16px; }
+
+    /* ─── Facilitators ─────────────────────────────────────── */
+    .facilitators {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .facilitator {
+      display: grid;
+      grid-template-columns: 4px 210px 1fr;
+      gap: 0 28px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .facilitator:last-child { border-bottom: none; }
+
+    .facilitator .accent-bar {
+      width: 100%;
+      height: 100%;
+      min-height: 52px;
+      border-radius: 4px;
+    }
+
+    .facilitator:nth-child(1) .accent-bar { background: var(--cyan); }
+    .facilitator:nth-child(2) .accent-bar { background: var(--orange); }
+    .facilitator:nth-child(3) .accent-bar { background: var(--green); }
+
+    .facilitator-name-block .name {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--white);
+      margin-bottom: 3px;
+    }
+
+    .facilitator-name-block .role {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.76rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .facilitator > p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 520px;
+      padding-top: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .facilitator { grid-template-columns: 4px 1fr; gap: 0 14px; }
+      .facilitator-name-block { grid-column: 2; }
+      .facilitator > p { grid-column: 2; margin-top: 8px; }
+    }
+
+    /* ─── Bottom CTA ───────────────────────────────────────── */
+    .cta-bottom {
+      padding: 88px 0;
+      text-align: center;
+      background: #1e1e1e;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cta-bottom .kicker {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .cta-bottom h2 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .cta-bottom p {
+      max-width: 380px;
+      margin: 0 auto 40px;
+      font-size: 0.98rem;
+    }
+
+    /* ─── Footer ───────────────────────────────────────────── */
+    footer {
+      background: #1e1e1e;
+      padding: 32px 0;
+    }
+
+    footer .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo { height: 52px; width: auto; display: block; margin-bottom: 8px; }
+
+    footer a { color: var(--muted); font-size: 0.85rem; }
+    footer a:hover { color: var(--white); text-decoration: none; }
+
+    footer .footer-right { text-align: right; line-height: 2; }
+  </style>
+</head>
+<body>
+
+  <!-- ── Topbar ──────────────────────────────────────────── -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <svg class="topbar-logo" viewBox="0 0 748.9 748.9" xmlns="http://www.w3.org/2000/svg" aria-label="The Grit City">
+        <g>
+          <g><path fill="#FFFCFC" d="M189.53,119.97v139.45h-28.08V119.97h-53.82V93.53h135.94v26.44H189.53z"/><path fill="#FFFCFC" d="M360.81,259.42v-70.9h-77.92v70.9h-28.08V93.53h28.08v68.56h77.92V93.53h28.31v165.89H360.81z"/><path fill="#FFFCFC" d="M417.19,259.42V93.53h102.48v26.21h-74.41v43.99h67.39v25.5h-67.39v43.99h74.41v26.21H417.19z"/></g>
+          <path fill="#FFFCFC" d="M342.79,390.32H322.2v65.51h-28.31V289.94h63.64c32.06,0,51.94,22.23,51.94,50.31c0,23.63-14.27,41.65-37.44,47.26l37.44,68.32h-31.82L342.79,390.32z M352.38,365.52c17.32,0,28.55-10.06,28.55-25.27c0-15.44-11.23-25.5-28.55-25.5H322.2v50.77H352.38z"/>
+          <path fill="#FFFCFC" d="M432.4,455.83V289.94h28.55v165.89H432.4z"/>
+          <path fill="#FFFCFC" d="M558.75,316.38v139.45h-28.08V316.38h-53.82v-26.44H612.8v26.44H558.75z"/>
+          <g><path fill="#FFFCFC" d="M114.42,570.66c0-54.05,40.48-86.57,83.53-86.57c42.12,0,67.15,24.8,74.64,53.82l-26.44,8.89c-4.91-20.12-20.36-36.27-48.2-36.27c-27.38,0-54.75,19.89-54.75,60.13c0,38.84,26.67,59.43,54.99,59.43c27.84,0,43.75-17.78,49.37-36.5l25.74,8.42c-7.49,28.08-32.76,54.99-75.11,54.99C153.5,657,114.42,624.71,114.42,570.66z"/><path fill="#FFFCFC" d="M290.15,653.49V487.59h28.55v165.89H290.15z"/><path fill="#FFFCFC" d="M411.81,514.03v139.45h-28.08V514.03h-53.82v-26.44h135.94v26.44H411.81z"/><path fill="#FFFCFC" d="M473.58,487.59h33.23l39.78,69.49l40.01-69.49h31.59l-58.5,95.7v70.19h-28.08v-70.19L473.58,487.59z"/></g>
+          <g><path fill="#FFFCFC" d="M229.85,422.01c-7.52,6.69-18.53,11.6-34.01,11.6c-28.55,0-54.75-20.36-54.75-60.84c0-41.18,28.08-60.37,54.99-60.37c26.44,0,42.82,15.91,48.43,34.63l26.44-10.06c-8.89-27.38-34.63-50.54-74.87-50.54c-43.05,0-83.53,31.82-83.53,86.34c0,54.75,38.37,86.57,81.66,86.57c14.87,0,26.78-3.92,35.65-9.52V422.01z"/></g>
+          <path fill="#05D8E1" d="M244.52,396.89h-55.76v-25.58h82.2v85.01h-26.52L244.52,396.89"/>
+          <path fill="#05D8E1" d="M614.82,119.11h-55.76V93.53h82.2v85.01h-26.52L614.82,119.11"/>
+        </g>
+      </svg>
+      <a href="https://forms.gle/f3pVsDPnkKmjPYqZ9" class="btn btn-cyan">Register Now</a>
+    </div>
+  </div>
+
+  <!-- ── Hero ───────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container">
+      <div class="kicker">Join our workshop series</div>
+      <h1>Your Idea Won't<br>Pitch Itself</h1>
+      <p class="subheadline">
+        Lean Canvas. Real frameworks. A pitch you've actually practised.<br>
+        A two-session in-person workshop series for anyone with an idea or prototype.
+      </p>
+      <a href="https://forms.gle/f3pVsDPnkKmjPYqZ9" class="btn btn-cyan">Register Now</a>
+      <div class="course-badge mono">TGC-IPC-2026</div>
+    </div>
+  </section>
+
+  <!-- ── Overview ──────────────────────────────────────── -->
+  <section class="overview">
+    <div class="container">
+      <div class="section-label">About this course</div>
+      <h2 class="cyan-heading">The idea is only half the work.</h2>
+      <p>
+        You've got an idea. Maybe you've even built something and put it in front of an audience. What most people don't tell you is that the idea is only half the work. The other half is understanding what you actually have — and being able to communicate it in a way that makes people want to act.
+      </p>
+      <p>
+        We are also living through a moment where AI is changing the rules. Ideas that once required large teams and significant capital can now move from concept to working product faster than ever. The students who will stand out are not just the ones with the best ideas, but the ones who can think clearly about the problem they're solving and articulate why their approach is the right one.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Callout strip ──────────────────────────────────── -->
+  <div class="callout-strip">
+    <div class="container">
+      <blockquote>
+        Most pitching workshops teach you how to present.<br>
+        This one teaches you <em>what to say first.</em>
+      </blockquote>
+    </div>
+  </div>
+
+  <!-- ── Why Two Sessions ───────────────────────────────── -->
+  <section class="why">
+    <div class="container">
+      <div class="section-label">Why this structure</div>
+      <h2 class="cyan-heading">Why these two sessions, and why in this order</h2>
+      <p>A compelling pitch is the result of having genuine clarity on your idea. That's why Session 1 comes first. We use the Lean Canvas — a single-page framework used by founders and investors worldwide — to build that clarity before you step in front of a judge or investor.</p>
+      <p>In a world where AI can help you build faster, the Lean Canvas is what ensures you're building the right thing. Session 2 takes that foundation and turns it into a pitch that lands.</p>
+    </div>
+  </section>
+
+  <!-- ── Sessions ──────────────────────────────────────── -->
+  <section class="sessions">
+    <div class="container">
+      <div class="section-label">The sessions</div>
+      <h2 class="cyan-heading">Schedule</h2>
+
+      <div class="session-grid">
+
+        <div class="session-card s1">
+          <div class="session-pill">Session 01</div>
+          <h3>From Idea to Prototype to Commercialisation</h3>
+          <div class="session-date-block">
+            <span class="date-badge">Apr 15, 2026</span>
+            <span class="date-meta">10:00 AM &nbsp;·&nbsp; 3 hours</span>
+          </div>
+          <div class="takeaway-label">What you'll walk away with</div>
+          <p class="takeaway">A completed Lean Canvas for your own idea — covering the problem you're solving, who your customer really is, how money could flow, and what makes your idea hard to copy. You'll also understand how to use AI to pressure-test your assumptions and move faster once you know what to build.</p>
+        </div>
+
+        <div class="session-card s2">
+          <div class="session-pill">Session 02</div>
+          <h3>The Art of the Picture Perfect Pitch</h3>
+          <div class="session-date-block">
+            <span class="date-badge">May 2, 2026</span>
+            <span class="date-meta">10:00 AM &nbsp;·&nbsp; 2.5 hours</span>
+          </div>
+          <span class="prereq-tag">Pre-req: Bring your Lean Canvas from Session 1</span>
+          <div class="takeaway-label">What you'll walk away with</div>
+          <p class="takeaway">A structured, practised pitch opening you can use at your next competition or anywhere else. You'll learn what judges and investors are really evaluating, how storytelling makes the difference, and how AI can help you sharpen your narrative and anticipate tough questions.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Facilitators ───────────────────────────────────── -->
+  <section class="facilitators">
+    <div class="container">
+      <div class="section-label">Who's running this</div>
+      <h2 class="cyan-heading">Instructors</h2>
+
+      <div class="facilitator">
+        <div class="accent-bar"></div>
+        <div class="facilitator-name-block">
+          <div class="name">Vishal Desai</div>
+          <div class="role">CEO, The Grit City</div>
+        </div>
+        <p>Has navigated the journey from idea to commercial product. Brings the directness of someone who has sat on both sides of the pitch table.</p>
+      </div>
+
+      <div class="facilitator">
+        <div class="accent-bar"></div>
+        <div class="facilitator-name-block">
+          <div class="name">Ryan Pinto</div>
+          <div class="role">CTO, The Grit City</div>
+        </div>
+        <p>Works at the intersection of technology and business. Brings a particular lens on how AI is reshaping what's possible for early-stage ideas.</p>
+      </div>
+
+      <div class="facilitator">
+        <div class="accent-bar"></div>
+        <div class="facilitator-name-block">
+          <div class="name">Simmi Ramani</div>
+          <div class="role">Customer Success, The Grit City</div>
+        </div>
+        <p>Focuses on who actually buys things and why — the perspective most idea-stage builders are missing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Bottom CTA ─────────────────────────────────────── -->
+  <section class="cta-bottom">
+    <div class="container">
+      <div class="kicker">Secure your spot</div>
+      <h2>Register Now</h2>
+      <p>Two sessions. Real frameworks. No fluff.</p>
+      <a href="https://forms.gle/f3pVsDPnkKmjPYqZ9" class="btn btn-cyan">Register Now</a>
+    </div>
+  </section>
+
+  <!-- ── Footer ─────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <svg class="footer-logo" viewBox="0 0 748.9 748.9" xmlns="http://www.w3.org/2000/svg" aria-label="The Grit City">
+            <g>
+              <g><path fill="#FFFCFC" d="M189.53,119.97v139.45h-28.08V119.97h-53.82V93.53h135.94v26.44H189.53z"/><path fill="#FFFCFC" d="M360.81,259.42v-70.9h-77.92v70.9h-28.08V93.53h28.08v68.56h77.92V93.53h28.31v165.89H360.81z"/><path fill="#FFFCFC" d="M417.19,259.42V93.53h102.48v26.21h-74.41v43.99h67.39v25.5h-67.39v43.99h74.41v26.21H417.19z"/></g>
+              <path fill="#FFFCFC" d="M342.79,390.32H322.2v65.51h-28.31V289.94h63.64c32.06,0,51.94,22.23,51.94,50.31c0,23.63-14.27,41.65-37.44,47.26l37.44,68.32h-31.82L342.79,390.32z M352.38,365.52c17.32,0,28.55-10.06,28.55-25.27c0-15.44-11.23-25.5-28.55-25.5H322.2v50.77H352.38z"/>
+              <path fill="#FFFCFC" d="M432.4,455.83V289.94h28.55v165.89H432.4z"/>
+              <path fill="#FFFCFC" d="M558.75,316.38v139.45h-28.08V316.38h-53.82v-26.44H612.8v26.44H558.75z"/>
+              <g><path fill="#FFFCFC" d="M114.42,570.66c0-54.05,40.48-86.57,83.53-86.57c42.12,0,67.15,24.8,74.64,53.82l-26.44,8.89c-4.91-20.12-20.36-36.27-48.2-36.27c-27.38,0-54.75,19.89-54.75,60.13c0,38.84,26.67,59.43,54.99,59.43c27.84,0,43.75-17.78,49.37-36.5l25.74,8.42c-7.49,28.08-32.76,54.99-75.11,54.99C153.5,657,114.42,624.71,114.42,570.66z"/><path fill="#FFFCFC" d="M290.15,653.49V487.59h28.55v165.89H290.15z"/><path fill="#FFFCFC" d="M411.81,514.03v139.45h-28.08V514.03h-53.82v-26.44h135.94v26.44H411.81z"/><path fill="#FFFCFC" d="M473.58,487.59h33.23l39.78,69.49l40.01-69.49h31.59l-58.5,95.7v70.19h-28.08v-70.19L473.58,487.59z"/></g>
+              <g><path fill="#FFFCFC" d="M229.85,422.01c-7.52,6.69-18.53,11.6-34.01,11.6c-28.55,0-54.75-20.36-54.75-60.84c0-41.18,28.08-60.37,54.99-60.37c26.44,0,42.82,15.91,48.43,34.63l26.44-10.06c-8.89-27.38-34.63-50.54-74.87-50.54c-43.05,0-83.53,31.82-83.53,86.34c0,54.75,38.37,86.57,81.66,86.57c14.87,0,26.78-3.92,35.65-9.52V422.01z"/></g>
+              <path fill="#05D8E1" d="M244.52,396.89h-55.76v-25.58h82.2v85.01h-26.52L244.52,396.89"/>
+              <path fill="#05D8E1" d="M614.82,119.11h-55.76V93.53h82.2v85.01h-26.52L614.82,119.11"/>
+            </g>
+          </svg>
+          <div class="mono" style="color: rgba(255,255,255,0.2);">TGC-IPC-2026</div>
+        </div>
+        <div class="footer-right">
+          <a href="mailto:connect@thegritcity.com">connect@thegritcity.com</a><br/>
+          <a href="https://www.thegritcity.com">www.thegritcity.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
